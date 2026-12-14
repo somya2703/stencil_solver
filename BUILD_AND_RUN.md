@@ -594,7 +594,7 @@ python3 scripts/repeat_bench.py --binary build/bin/stencil_tiled --nx 512 --runs
 
 It prints per-run times, the mean/sd/95% CI of the per-pair speed ratio (naive time ÷ tiled
 time), and a Markdown line to paste into the README. Per-run JSONs go to `results/repeat/`
-(git-ignored). Avoid `--nx 256`, which triggers the 128/256/512 sweep.
+(tracked in git; they back the README's 0.875x). Avoid `--nx 256`, which triggers the 128/256/512 sweep.
 
 ---
 

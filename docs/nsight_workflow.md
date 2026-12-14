@@ -93,7 +93,7 @@ hardware** (the `(6R+4) × sizeof(float) × N_interior` formula below is
 the *theoretical* compulsory-traffic estimate assuming zero L2 reuse --
 it is not what `dram__bytes_read.sum` reports):
 
-- Formula estimate: 28 × 4 × 509³ ≈ **14.7 GB** per step for 512³ (R=4)
+- Formula estimate: 28 × 4 × 509³ ≈ **14.7 GB** per step for 512³ (R=4), a zero-reuse upper bound, not a measurement
 - `dram__bytes_read.sum` **measured: ~1.59 GB** per step -- about 9×
   lower than the formula, because this GPU's L2 cache absorbs most of
   the redundant neighbour reads before they reach DRAM

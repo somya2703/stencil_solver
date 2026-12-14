@@ -307,6 +307,10 @@ See [docs/BENCHMARKS.md](docs/BENCHMARKS.md) for the latest results.
 
 ## Multi-GPU scaling
 
+> **Status: implemented, not run or validated.** The only hardware used for this repo is one
+> laptop GPU, so this path has never executed on 2 or more GPUs and no scaling results exist.
+> The commands below are untested.
+
 ```bash
 # Build with MPI + NCCL
 cmake -B build-mpi -S . \
@@ -315,7 +319,7 @@ cmake -B build-mpi -S . \
     -DSTENCIL_ENABLE_NCCL=ON
 cmake --build build-mpi --parallel
 
-# Weak + strong scaling curves (1, 2, 4, 8 GPUs)
+# Weak + strong scaling curves (untested: needs 2+ GPUs)
 ./scripts/run_scaling.sh --type both --max-gpus 4 --outdir results
 
 # Merge per-GPU JSONs and plot
