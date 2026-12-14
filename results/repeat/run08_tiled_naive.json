@@ -1,0 +1,21 @@
+{
+  "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "cuda_version": "12.8",
+  "stencil_radius": 4,
+  "precision": "fp32",
+  "tile_x": 32,
+  "tile_y": 8,
+  "pencil_z": 20,
+  "steps": 200,
+  "warmup": 20,
+  "results": [
+    {
+      "label": "naive",
+      "grid_size": 512,
+      "time_ms": 11.5284,
+      "bandwidth_gbs": 177.682,
+      "model_bandwidth_gbs": 1243.77,
+      "gflops": 621.887
+    }
+  ]
+}

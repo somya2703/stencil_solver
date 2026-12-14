@@ -1,0 +1,69 @@
+{
+  "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "cuda_version": "12.8",
+  "stencil_radius": 4,
+  "precision": "fp32",
+  "tile_x": 32,
+  "tile_y": 8,
+  "pencil_z": 12,
+  "steps": 200,
+  "warmup": 20,
+  "results": [
+    {
+      "label": "naive",
+      "grid_size": 64,
+      "time_ms": 0.0118733,
+      "bandwidth_gbs": 236.654,
+      "model_bandwidth_gbs": 1656.58,
+      "gflops": 828.288
+    },
+    {
+      "label": "naive",
+      "grid_size": 128,
+      "time_ms": 0.188169,
+      "bandwidth_gbs": 146.932,
+      "model_bandwidth_gbs": 1028.52,
+      "gflops": 514.261
+    },
+    {
+      "label": "naive",
+      "grid_size": 192,
+      "time_ms": 0.666469,
+      "bandwidth_gbs": 149.553,
+      "model_bandwidth_gbs": 1046.87,
+      "gflops": 523.434
+    },
+    {
+      "label": "naive",
+      "grid_size": 256,
+      "time_ms": 1.40084,
+      "bandwidth_gbs": 174.215,
+      "model_bandwidth_gbs": 1219.51,
+      "gflops": 609.753
+    },
+    {
+      "label": "naive",
+      "grid_size": 320,
+      "time_ms": 2.76255,
+      "bandwidth_gbs": 175.903,
+      "model_bandwidth_gbs": 1231.32,
+      "gflops": 615.661
+    },
+    {
+      "label": "naive",
+      "grid_size": 384,
+      "time_ms": 4.80039,
+      "bandwidth_gbs": 177.177,
+      "model_bandwidth_gbs": 1240.24,
+      "gflops": 620.119
+    },
+    {
+      "label": "naive",
+      "grid_size": 512,
+      "time_ms": 11.4704,
+      "bandwidth_gbs": 178.58,
+      "model_bandwidth_gbs": 1250.06,
+      "gflops": 625.029
+    }
+  ]
+}

@@ -2,10 +2,15 @@ build/
 build-cpu/
 build-mpi/
 nsight-output/
-results/
+results/*
+!results/repeat/
+!results/bench_naive.json
+!results/bench_tiled.json
+!results/bench_tiled_naive.json
+!results/bench_stream.json
 *.ncu-rep
 *.nsys-rep
-*.json
+.devcontainer/
 __pycache__/
 *.pyc
 # Build directories

@@ -1,0 +1,12 @@
+{
+  "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "peak_gbs": 192.024,
+  "buffer_mib": 512,
+  "reps": 50,
+  "warmup": 5,
+  "results": [
+    {"label": "copy", "best_ms": 6.1807, "median_ms": 7.1096, "best_gbs": 173.72, "median_gbs": 151.03},
+    {"label": "read", "best_ms": 2.8599, "median_ms": 2.8621, "best_gbs": 187.72, "median_gbs": 187.58},
+    {"label": "write", "best_ms": 2.9215, "median_ms": 2.9327, "best_gbs": 183.77, "median_gbs": 183.06}
+  ]
+}
