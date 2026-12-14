@@ -1,0 +1,125 @@
+
+── Nsight Systems: stencil_tiled --nx 512 --ny 512 --nz 512 --steps 50 --warmup 10 ──
+   Output: nsight-output/20260920_175801/stencil_tiled.nsys-rep
+WARNING: CPU IP/backtrace sampling not supported, disabling.
+Try the 'nsys status --environment' command to learn more.
+
+WARNING: CPU context switch tracing not supported, disabling.
+Try the 'nsys status --environment' command to learn more.
+
+WARNING: CUDA backtraces will not be collected because CPU sampling is disabled.
+=== stencil-solver: naive vs tiled comparison ===
+
+GPU [0]: NVIDIA GeForce RTX 4050 Laptop GPU
+  Compute : 8.9    SMs: 20
+  Memory  : 6.1 GB   Peak BW: 96.0 GB/s
+  SMEM/block (tiled): 3840 B
+
+Stencil radius : 4  (8-th order)
+Tile dims      : 32 × 16  (SMEM block: 40 × 24)
+Z pencil depth : 24
+
+Grid        Naive ms   BW (GB/s)    Tiled ms   BW (GB/s)   Speedup
+--------  ----------  ----------  ----------  ----------  --------
+512         12.004 ms    1194.4       16.589 ms     864.4       0.72×
+
+── Naive ────────────────────────────────────────────────
+
+Kernel                         ms/step        GB/s       GFLOP/s   Speedup
+--------------------------  ----------  ----------  ------------  --------
+  naive                       12.004 ms    1194.4          597.2      1.00×
+
+── Tiled ────────────────────────────────────────────────
+
+Kernel                         ms/step        GB/s       GFLOP/s   Speedup
+--------------------------  ----------  ----------  ------------  --------
+  tiled                       16.589 ms     864.4          432.2      1.00×
+
+Collecting data...
+Generating '/tmp/nsys-report-8d5c.qdstrm'
+[1/8] [0%                          ] stencil_tiled.nsys-rep[1/8] [0%                          ] stencil_tiled.nsys-rep[1/8] [=====30%                    ] stencil_tiled.nsys-rep[1/8] [=============60%            ] stencil_tiled.nsys-rep[1/8] [==============61%           ] stencil_tiled.nsys-rep[1/8] [==============62%           ] stencil_tiled.nsys-rep[1/8] [===================82%      ] stencil_tiled.nsys-rep[1/8] [====================84%     ] stencil_tiled.nsys-rep[1/8] [========================100%] stencil_tiled.nsys-rep[1/8] [========================100%] stencil_tiled.nsys-rep
+[2/8] [0%                          ] stencil_tiled.sqlite[2/8] [1%                          ] stencil_tiled.sqlite[2/8] [2%                          ] stencil_tiled.sqlite[2/8] [3%                          ] stencil_tiled.sqlite[2/8] [4%                          ] stencil_tiled.sqlite[2/8] [5%                          ] stencil_tiled.sqlite[2/8] [6%                          ] stencil_tiled.sqlite[2/8] [7%                          ] stencil_tiled.sqlite[2/8] [8%                          ] stencil_tiled.sqlite[2/8] [9%                          ] stencil_tiled.sqlite[2/8] [10%                         ] stencil_tiled.sqlite[2/8] [11%                         ] stencil_tiled.sqlite[2/8] [12%                         ] stencil_tiled.sqlite[2/8] [13%                         ] stencil_tiled.sqlite[2/8] [14%                         ] stencil_tiled.sqlite[2/8] [=15%                        ] stencil_tiled.sqlite[2/8] [=16%                        ] stencil_tiled.sqlite[2/8] [=17%                        ] stencil_tiled.sqlite[2/8] [==18%                       ] stencil_tiled.sqlite[2/8] [==19%                       ] stencil_tiled.sqlite[2/8] [==20%                       ] stencil_tiled.sqlite[2/8] [==21%                       ] stencil_tiled.sqlite[2/8] [===22%                      ] stencil_tiled.sqlite[2/8] [===23%                      ] stencil_tiled.sqlite[2/8] [===24%                      ] stencil_tiled.sqlite[2/8] [====25%                     ] stencil_tiled.sqlite[2/8] [====26%                     ] stencil_tiled.sqlite[2/8] [====27%                     ] stencil_tiled.sqlite[2/8] [====28%                     ] stencil_tiled.sqlite[2/8] [=====29%                    ] stencil_tiled.sqlite[2/8] [=====30%                    ] stencil_tiled.sqlite[2/8] [=====31%                    ] stencil_tiled.sqlite[2/8] [=====32%                    ] stencil_tiled.sqlite[2/8] [======33%                   ] stencil_tiled.sqlite[2/8] [======34%                   ] stencil_tiled.sqlite[2/8] [======35%                   ] stencil_tiled.sqlite[2/8] [=======36%                  ] stencil_tiled.sqlite[2/8] [=======37%                  ] stencil_tiled.sqlite[2/8] [=======38%                  ] stencil_tiled.sqlite[2/8] [=======39%                  ] stencil_tiled.sqlite[2/8] [========40%                 ] stencil_tiled.sqlite[2/8] [========41%                 ] stencil_tiled.sqlite[2/8] [========42%                 ] stencil_tiled.sqlite[2/8] [=========43%                ] stencil_tiled.sqlite[2/8] [=========44%                ] stencil_tiled.sqlite[2/8] [=========45%                ] stencil_tiled.sqlite[2/8] [=========46%                ] stencil_tiled.sqlite[2/8] [==========47%               ] stencil_tiled.sqlite[2/8] [==========48%               ] stencil_tiled.sqlite[2/8] [==========49%               ] stencil_tiled.sqlite[2/8] [===========50%              ] stencil_tiled.sqlite[2/8] [===========51%              ] stencil_tiled.sqlite[2/8] [===========52%              ] stencil_tiled.sqlite[2/8] [===========53%              ] stencil_tiled.sqlite[2/8] [============54%             ] stencil_tiled.sqlite[2/8] [============55%             ] stencil_tiled.sqlite[2/8] [============56%             ] stencil_tiled.sqlite[2/8] [============57%             ] stencil_tiled.sqlite[2/8] [=============58%            ] stencil_tiled.sqlite[2/8] [=============59%            ] stencil_tiled.sqlite[2/8] [=============60%            ] stencil_tiled.sqlite[2/8] [==============61%           ] stencil_tiled.sqlite[2/8] [==============62%           ] stencil_tiled.sqlite[2/8] [==============63%           ] stencil_tiled.sqlite[2/8] [==============64%           ] stencil_tiled.sqlite[2/8] [===============65%          ] stencil_tiled.sqlite[2/8] [===============66%          ] stencil_tiled.sqlite[2/8] [===============67%          ] stencil_tiled.sqlite[2/8] [================68%         ] stencil_tiled.sqlite[2/8] [================69%         ] stencil_tiled.sqlite[2/8] [================70%         ] stencil_tiled.sqlite[2/8] [================71%         ] stencil_tiled.sqlite[2/8] [=================72%        ] stencil_tiled.sqlite[2/8] [=================73%        ] stencil_tiled.sqlite[2/8] [=================74%        ] stencil_tiled.sqlite[2/8] [==================75%       ] stencil_tiled.sqlite[2/8] [==================76%       ] stencil_tiled.sqlite[2/8] [==================77%       ] stencil_tiled.sqlite[2/8] [==================78%       ] stencil_tiled.sqlite[2/8] [===================79%      ] stencil_tiled.sqlite[2/8] [===================80%      ] stencil_tiled.sqlite[2/8] [===================81%      ] stencil_tiled.sqlite[2/8] [===================82%      ] stencil_tiled.sqlite[2/8] [====================83%     ] stencil_tiled.sqlite[2/8] [====================84%     ] stencil_tiled.sqlite[2/8] [====================85%     ] stencil_tiled.sqlite[2/8] [=====================86%    ] stencil_tiled.sqlite[2/8] [=====================87%    ] stencil_tiled.sqlite[2/8] [=====================88%    ] stencil_tiled.sqlite[2/8] [=====================89%    ] stencil_tiled.sqlite[2/8] [======================90%   ] stencil_tiled.sqlite[2/8] [======================91%   ] stencil_tiled.sqlite[2/8] [======================92%   ] stencil_tiled.sqlite[2/8] [=======================93%  ] stencil_tiled.sqlite[2/8] [=======================94%  ] stencil_tiled.sqlite[2/8] [=======================95%  ] stencil_tiled.sqlite[2/8] [=======================96%  ] stencil_tiled.sqlite[2/8] [========================97% ] stencil_tiled.sqlite[2/8] [========================98% ] stencil_tiled.sqlite[2/8] [========================99% ] stencil_tiled.sqlite[2/8] [========================100%] stencil_tiled.sqlite[2/8] [========================100%] stencil_tiled.sqlite
+[3/8] Executing 'nvtx_sum' stats report
+
+ Time (%)  Total Time (ns)  Instances    Avg (ns)       Med (ns)      Min (ns)     Max (ns)    StdDev (ns)   Style       Range    
+ --------  ---------------  ---------  -------------  -------------  -----------  -----------  -----------  -------  -------------
+     57.7      998,786,953          1  998,786,953.0  998,786,953.0  998,786,953  998,786,953          0.0  PushPop  :wave/tiled  
+     42.3      731,882,877          1  731,882,877.0  731,882,877.0  731,882,877  731,882,877          0.0  PushPop  :wave/naive  
+      0.0          229,956         60        3,832.6        2,437.0        2,249       72,802      9,089.4  PushPop  :launch_tiled
+      0.0          228,719         60        3,812.0        2,426.0        2,321       72,222      9,008.9  PushPop  :launch_naive
+
+[4/8] Executing 'osrt_sum' stats report
+
+ Time (%)  Total Time (ns)  Num Calls    Avg (ns)       Med (ns)      Min (ns)     Max (ns)    StdDev (ns)            Name         
+ --------  ---------------  ---------  -------------  -------------  -----------  -----------  ------------  ----------------------
+     73.7   10,052,246,300        371   27,095,003.5   10,142,600.0        1,231  200,629,954  36,146,383.2  poll                  
+     25.7    3,501,167,509          7  500,166,787.0  500,167,324.0  500,138,528  500,192,203      16,002.6  pthread_cond_timedwait
+      0.6       82,140,710        506      162,333.4        8,582.0        1,016    3,610,114     390,802.8  ioctl                 
+      0.0        1,928,893         10      192,889.3      156,370.5       84,117      510,259     118,975.4  sem_timedwait         
+      0.0          932,648         25       37,305.9        5,039.0        2,189      632,076     124,952.2  mmap64                
+      0.0          198,519          4       49,629.8       51,823.5       35,574       59,298      10,263.1  pthread_create        
+      0.0          136,545         32        4,267.0        2,992.0        1,071       17,630       4,278.3  fopen                 
+      0.0          121,107         42        2,883.5        1,832.5        1,013        8,733       1,961.4  open64                
+      0.0          114,772         17        6,751.3        3,676.0        1,324       50,820      11,607.7  mmap                  
+      0.0           73,779         20        3,688.9        2,496.0        1,219       11,770       2,931.7  munmap                
+      0.0           28,946          1       28,946.0       28,946.0       28,946       28,946           0.0  fgets                 
+      0.0           26,132         15        1,742.1        1,563.0        1,061        3,906         728.4  fclose                
+      0.0           25,043          8        3,130.4        1,557.5        1,018        9,251       3,253.1  write                 
+      0.0           24,305          5        4,861.0        5,155.0        1,370        9,131       3,041.2  open                  
+      0.0           23,760         14        1,697.1        1,605.5        1,037        3,100         477.2  read                  
+      0.0           18,080          4        4,520.0        3,424.0        2,111        9,121       3,145.6  pipe2                 
+      0.0           17,588          2        8,794.0        8,794.0        5,156       12,432       5,144.9  fread                 
+      0.0           10,360          1       10,360.0       10,360.0       10,360       10,360           0.0  connect               
+      0.0           10,140          2        5,070.0        5,070.0        2,831        7,309       3,166.4  socket                
+      0.0            9,502          4        2,375.5        2,359.0        1,719        3,065         740.8  pthread_cond_broadcast
+      0.0            5,633          1        5,633.0        5,633.0        5,633        5,633           0.0  listen                
+      0.0            4,379          1        4,379.0        4,379.0        4,379        4,379           0.0  fflush                
+      0.0            3,189          2        1,594.5        1,594.5        1,577        1,612          24.7  fwrite                
+      0.0            1,146          1        1,146.0        1,146.0        1,146        1,146           0.0  bind                  
+      0.0            1,090          1        1,090.0        1,090.0        1,090        1,090           0.0  fcntl                 
+
+[5/8] Executing 'cuda_api_sum' stats report
+
+ Time (%)  Total Time (ns)  Num Calls    Avg (ns)       Med (ns)      Min (ns)     Max (ns)     StdDev (ns)                 Name               
+ --------  ---------------  ---------  -------------  -------------  -----------  -----------  -------------  ---------------------------------
+     69.2    1,429,394,988          2  714,697,494.0  714,697,494.0  600,100,416  829,294,572  162,064,741.9  cudaEventSynchronize             
+     15.0      309,619,617          6   51,603,269.5   50,935,507.5   50,655,150   54,402,891    1,436,339.7  cudaMemcpyAsync                  
+     14.6      300,832,290          4   75,208,072.5   65,765,755.5       82,438  169,218,341   88,107,293.1  cudaStreamSynchronize            
+      0.7       13,611,044          8    1,701,380.5    2,110,526.0      265,035    2,229,730      835,507.6  cudaFree                         
+      0.5        9,326,944          8    1,165,868.0    1,405,736.5       48,937    2,146,660    1,000,286.1  cudaMalloc                       
+      0.1        1,316,276          1    1,316,276.0    1,316,276.0    1,316,276    1,316,276            0.0  cudaGetDeviceProperties_v2_v12000
+      0.0          396,588        120        3,304.9        2,026.0        1,887       66,796        8,242.0  cudaLaunchKernel                 
+      0.0          300,859          4       75,214.8       60,958.0        3,890      175,053       76,133.1  cudaMemcpyToSymbol               
+      0.0           74,380          4       18,595.0        2,607.0          465       68,701       33,462.2  cudaEventCreate                  
+      0.0           71,296          6       11,882.7        3,614.5        2,399       35,464       14,224.7  cudaMemset                       
+      0.0           34,503          2       17,251.5       17,251.5        9,908       24,595       10,385.3  cudaStreamCreate                 
+      0.0           30,483          4        7,620.8        7,345.5        2,700       13,092        5,370.7  cudaEventRecord                  
+      0.0           19,426          2        9,713.0        9,713.0        8,217       11,209        2,115.7  cudaStreamDestroy                
+      0.0            4,636          4        1,159.0          973.0          303        2,387        1,024.6  cudaEventDestroy                 
+      0.0            1,431          1        1,431.0        1,431.0        1,431        1,431            0.0  cuModuleGetLoadingMode           
+
+[6/8] Executing 'cuda_gpu_kern_sum' stats report
+
+ Time (%)  Total Time (ns)  Instances    Avg (ns)      Med (ns)     Min (ns)    Max (ns)   StdDev (ns)                                                  Name                                                
+ --------  ---------------  ---------  ------------  ------------  ----------  ----------  -----------  ----------------------------------------------------------------------------------------------------
+     57.7      998,603,692         60  16,643,394.9  16,538,054.0  15,893,594  17,490,039    313,033.5  stencil::kernel_tiled(const float *, const float *, const float *, float *, stencil::GridDims, floa…
+     42.3      731,621,249         60  12,193,687.5  11,838,290.5  11,356,586  13,487,664    776,587.8  stencil::kernel_naive(const float *, const float *, const float *, float *, stencil::GridDims, floa…
+
+[7/8] Executing 'cuda_gpu_mem_time_sum' stats report
+
+ Time (%)  Total Time (ns)  Count    Avg (ns)      Med (ns)    Min (ns)    Max (ns)   StdDev (ns)            Operation          
+ --------  ---------------  -----  ------------  ------------  ---------  ----------  ------------  ----------------------------
+     93.8      309,062,169     10  30,906,216.9  50,621,108.5        288  54,382,952  26,622,243.0  [CUDA memcpy Host-to-Device]
+      6.2       20,333,771      6   3,388,961.8   3,383,725.0  3,240,633   3,558,464     146,467.5  [CUDA memset]               
+
+[8/8] Executing 'cuda_gpu_mem_size_sum' stats report
+
+ Total (MB)  Count  Avg (MB)  Med (MB)  Min (MB)  Max (MB)  StdDev (MB)           Operation          
+ ----------  -----  --------  --------  --------  --------  -----------  ----------------------------
+  3,221.226     10   322.123   536.871     0.000   536.871      277.239  [CUDA memcpy Host-to-Device]
+  3,221.225      6   536.871   536.871   536.871   536.871        0.000  [CUDA memset]               
+
+Generated:
+    /home/somya/stencil_solver/nsight-output/20260920_175801/stencil_tiled.nsys-rep
+    /home/somya/stencil_solver/nsight-output/20260920_175801/stencil_tiled.sqlite
+   Open: nsys-ui nsight-output/20260920_175801/stencil_tiled.nsys-rep

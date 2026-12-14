@@ -1,0 +1,56 @@
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 491094 (/home/somya/stencil_solver/build-t8z16/bin/stencil_tiled)
+==PROF== Profiling "kernel_tiled": 0%....50%....100% - 5 passes
+=== stencil-solver: naive vs tiled comparison ===
+
+GPU [0]: NVIDIA GeForce RTX 4050 Laptop GPU
+  Compute : 8.9    SMs: 20
+  Memory  : 6.1 GB   Peak BW: 96.0 GB/s
+  SMEM/block (tiled): 2560 B
+
+Stencil radius : 4  (8-th order)
+Tile dims      : 32 × 8  (SMEM block: 40 × 16)
+Z pencil depth : 16
+
+Grid        Naive ms   BW (GB/s)    Tiled ms   BW (GB/s)   Speedup
+--------  ----------  ----------  ----------  ----------  --------
+512         13.421 ms    1068.4      466.905 ms      30.7       0.03×
+
+── Naive ────────────────────────────────────────────────
+
+Kernel                         ms/step        GB/s       GFLOP/s   Speedup
+--------------------------  ----------  ----------  ------------  --------
+  naive                       13.421 ms    1068.4          534.2      1.00×
+
+── Tiled ────────────────────────────────────────────────
+
+Kernel                         ms/step        GB/s       GFLOP/s   Speedup
+--------------------------  ----------  ----------  ------------  --------
+  tiled                      466.905 ms      30.7           15.4      1.00×
+
+==PROF== Disconnected from process 491094
+[491094] stencil_tiled@127.0.0.1
+  kernel_tiled(const float *, const float *, const float *, float *, GridDims, float, float, float, float) (16, 64, 32)x(40, 16, 1), Context 1, Stream 14, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ------------------------------------------------------------ --------------- -------------
+    Metric Name                                                      Metric Unit  Metric Value
+    ------------------------------------------------------------ --------------- -------------
+    dram__bytes_read.sum                                                   Gbyte          1.88
+    dram__bytes_write.sum                                                  Mbyte        526.90
+    dram__throughput.avg.pct_of_peak_sustained_elapsed                         %         79.47
+    gpu__time_duration.sum                                                    ms         16.16
+    l1tex__throughput.avg.pct_of_peak_sustained_elapsed                        %         38.42
+    launch__registers_per_thread                                 register/thread            48
+    sm__maximum_warps_per_active_cycle_pct                                     %         83.33
+    sm__warps_active.avg.pct_of_peak_sustained_active                          %         81.58
+    smsp__inst_executed.sum                                                 inst 1,266,443,664
+    smsp__inst_executed_op_global_ld.sum                                    inst    41,271,840
+    smsp__inst_executed_op_shared_ld.sum                                    inst    86,365,440
+    smsp__issue_active.avg.pct_of_peak_sustained_active                        %         39.99
+    smsp__warp_issue_stalled_barrier_per_warp_active.pct                       %         44.62
+    smsp__warp_issue_stalled_lg_throttle_per_warp_active.pct                   %          0.04
+    smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct               %         27.67
+    smsp__warp_issue_stalled_mio_throttle_per_warp_active.pct                  %          3.37
+    ------------------------------------------------------------ --------------- -------------
+

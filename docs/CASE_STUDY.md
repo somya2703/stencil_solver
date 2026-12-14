@@ -419,7 +419,7 @@ Size sweep at PZ=20 (single runs): 64^3 0.49x, 128^3 0.97x, 192^3 1.02x, 256^3 0
 
 - The v1 monotone slowdown with PENCIL_Z (16.0 to 30.0 ms) and its two steps (16 -> 20, 28 -> 32)
   are gone: v2 stays within 13.2-14.9 ms. **[V]** That they were tied to the v1 block layout is
-  **[I]**, consistent with the halo-warp explanation but not proven: v2 has not been profiled.
+  **[I]**, consistent with the halo-warp explanation but not proven (v2 counters: below; per-line stall attribution for v2 was not collected).
 - The v2 curve is jagged (24 and 32 are slower than 20 and 28), which looks like register and
   occupancy effects (58 to 79 registers); the default PZ=20 may not transfer to other GPUs. **[I]**
 - Naive is still faster at DRAM-bound sizes. It sits within about 2-5% of the traffic floor, so
@@ -428,7 +428,7 @@ Size sweep at PZ=20 (single runs): 64^3 0.49x, 128^3 0.97x, 192^3 1.02x, 256^3 0
   lowered DRAM clock of 6.99 GHz, so its duration, 14.72 ms, and the 94.6% DRAM figure are
   not comparable with the 13.1 ms benchmark): DRAM read 1.82 GB (v1: 1.98 GB, naive: 1.59 GB),
   write 0.517 GB, warp instructions 0.880 B (v1: 1.263 B), barrier stall 20.2% (v1: 47%),
-  long-scoreboard stall 59.7% (v1: 22.6%). **[V]** The barrier-stall drop supports the
+  long-scoreboard stall 59.7% (v1: 22.6%). **[V]** Re-captured on 2026-12-14 on the same build: 1.82 GB read, 516 MB written, 0.880 B warp instructions, 21.1% barrier, 59.9% long-scoreboard (`docs/evidence/ncu-v2-pz20.txt`; the original capture was not saved, differences are run-to-run noise). The barrier-stall drop supports the
   halo-warp explanation; that it is the cause remains **[I]**. v2 is now mostly limited by
   waiting on global loads, so earlier conclusions about load prefetching (measured on v1)
   do not necessarily carry over. Per-line stall attribution for v2 was not collected.
@@ -641,4 +641,4 @@ Stall-attribution script used for the SASS export (`/tmp/stall_top.py`): read th
 
 ## Appendix B. Artifacts produced
 
-`build-step4.log`, `test-unit.log`, `test-gpu.log`, `run-5a.log`, `run-5b.log`, `run-6a.log`, `run-6b.log`, `run-6c.log`, `gpu-clocks-sec5.csv`, `gpu-clocks-phases.csv`, `results/*.json`, `tuning_results/sweep.csv`, `tuning_results/sweep_y8.csv`, `nsight-output/ncu-*.log`, `nsight-output/nsys-run.log`, `nsight-output/8d/*.ncu-rep`, `nsight-output/8d/*.sass.csv`, `docs/plots/*.png`.
+`build-step4.log`, `test-unit.log`, `test-gpu.log`, `run-5a.log`, `run-5b.log`, `run-6a.log`, `run-6b.log`, `run-6c.log`, `gpu-clocks-sec5.csv`, `gpu-clocks-phases.csv`, `results/*.json`, `tuning_results/sweep.csv`, `tuning_results/sweep_y8.csv`, `docs/plots/*.png`. Retained in the repo: `results/` benchmark JSONs and `docs/evidence/` (Nsight text exports, see its README). Kept locally only, not in the repo: the `nsight-output/*.ncu-rep` and `.nsys-rep` binaries, the `8d/*.sass.csv` exports, and the session logs listed above.

@@ -1,0 +1,50 @@
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 1025649 (/home/somya/projects/stencil_solver/build/bin/stencil_tiled)
+==PROF== Profiling "kernel_tiled": 0%....50%....100% - 3 passes
+=== stencil-solver: naive vs tiled comparison ===
+
+GPU [0]: NVIDIA GeForce RTX 4050 Laptop GPU
+  Compute : 8.9    SMs: 20
+  Memory  : 6.1 GB   Peak BW: 192.0 GB/s
+  SMEM tile (tiled): 2560 B
+
+Stencil radius : 4  (8-th order)
+Thread block   : 32 × 8  (256 threads, one output column each)
+SMEM tile      : 40 × 16  (output tile + radius-4 halo)
+Z pencil depth : 20
+
+Grid        Naive ms   BW (GB/s)    Tiled ms   BW (GB/s)   Speedup
+--------  ----------  ----------  ----------  ----------  --------
+512         13.397 ms     152.9      421.244 ms       4.9       0.03×
+
+── Naive ────────────────────────────────────────────────
+
+Kernel                          Grid     ms/step        GB/s       GFLOP/s
+--------------------------  --------  ----------  ----------  ------------
+  naive                        512³    13.397 ms     152.9          535.1
+
+── Tiled ────────────────────────────────────────────────
+
+Kernel                          Grid     ms/step        GB/s       GFLOP/s
+--------------------------  --------  ----------  ----------  ------------
+  tiled                        512³   421.244 ms       4.9           17.0
+
+==PROF== Disconnected from process 1025649
+[1025649] stencil_tiled@127.0.0.1
+  kernel_tiled(const float *, const float *, const float *, float *, GridDims, float, float, float, float) (16, 63, 26)x(32, 8, 1), Context 1, Stream 14, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ------------------------------------------------------------ --------------- ------------
+    Metric Name                                                      Metric Unit Metric Value
+    ------------------------------------------------------------ --------------- ------------
+    dram__bytes_read.sum                                                   Gbyte         1.82
+    dram__bytes_write.sum                                                  Mbyte       516.34
+    dram__throughput.avg.pct_of_peak_sustained_elapsed                         %        94.81
+    gpu__time_duration.sum                                                    ms        14.67
+    launch__block_size                                                                    256
+    launch__registers_per_thread                                 register/thread           61
+    smsp__inst_executed.sum                                                 inst  879,826,752
+    smsp__warp_issue_stalled_barrier_per_warp_active.pct                       %        21.08
+    smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct               %        59.92
+    ------------------------------------------------------------ --------------- ------------
+

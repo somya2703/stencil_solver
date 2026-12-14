@@ -1,0 +1,37 @@
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 489735 (/home/somya/stencil_solver/build/bin/stencil_naive)
+==PROF== Profiling "kernel_naive": 0%....50%....100% - 5 passes
+=== stencil-solver: naive kernel ===
+
+GPU [0]: NVIDIA GeForce RTX 4050 Laptop GPU
+  Compute: 8.9   SMs: 20   Memory: 6.1 GB
+  Peak bandwidth: 96.0 GB/s
+
+Grid: 512³   steps: 1   warmup: 0
+  wave/naive                 462.773 ms/step     31.0 GB/s     15.5 GFLOP/s
+==PROF== Disconnected from process 489735
+[489735] stencil_naive@127.0.0.1
+  kernel_naive(const float *, const float *, const float *, float *, GridDims, float, float, float, float) (16, 128, 256)x(32, 4, 2), Context 1, Stream 13, Device 0, CC 8.9
+    Warning: Data collection happened without fixed GPU frequencies. Profiling results may be inconsistent.
+    Section: Command line profiler metrics
+    ------------------------------------------------------------ --------------- ------------
+    Metric Name                                                      Metric Unit Metric Value
+    ------------------------------------------------------------ --------------- ------------
+    dram__bytes_read.sum                                                   Gbyte         1.59
+    dram__bytes_write.sum                                                  Mbyte       517.34
+    dram__throughput.avg.pct_of_peak_sustained_elapsed                         %        95.68
+    gpu__time_duration.sum                                                    ms        11.46
+    l1tex__throughput.avg.pct_of_peak_sustained_elapsed                        %        54.05
+    launch__registers_per_thread                                 register/thread           40
+    sm__maximum_warps_per_active_cycle_pct                                     %          100
+    sm__warps_active.avg.pct_of_peak_sustained_active                          %        85.25
+    smsp__inst_executed.sum                                                 inst  685,916,160
+    smsp__inst_executed_op_global_ld.sum                                    inst  109,734,912
+    smsp__inst_executed_op_shared_ld.sum                                    inst            0
+    smsp__issue_active.avg.pct_of_peak_sustained_active                        %        36.45
+    smsp__warp_issue_stalled_barrier_per_warp_active.pct                       %            0
+    smsp__warp_issue_stalled_lg_throttle_per_warp_active.pct                   %        18.46
+    smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct               %        53.64
+    smsp__warp_issue_stalled_mio_throttle_per_warp_active.pct                  %         9.20
+    ------------------------------------------------------------ --------------- ------------
+
