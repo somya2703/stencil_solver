@@ -24,6 +24,8 @@ jobs:
     name: "Kernel benchmarks"
     # Requires a self-hosted runner with NVIDIA GPU and CUDA installed.
     # Register with: gh runner add --labels gpu,cuda
+    # Disabled: no self-hosted GPU runner is registered.
+    if: false
     runs-on: [self-hosted, gpu, cuda]
     timeout-minutes: 60
 

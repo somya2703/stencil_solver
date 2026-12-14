@@ -11,6 +11,8 @@ on:
 jobs:
   release:
     name: "Build & publish release"
+    # Disabled: no self-hosted GPU runner is registered.
+    if: false
     runs-on: [self-hosted, gpu, cuda]
     timeout-minutes: 90
     permissions:

@@ -3,9 +3,9 @@
 # Jobs (in dependency order):
 #   format-check   → clang-format on every push/PR
 #   build-and-test → CPU-fallback build + unit tests (ubuntu-latest, no GPU)
-#   coverage       → lcov report uploaded to Codecov (main branch only)
-#   static-analysis→ clang-tidy (main branch only)
-#   gpu-tests      → integration tests on self-hosted GPU runner (PRs to main)
+#   gpu-tests      → DISABLED (if: false): needs a self-hosted [gpu, cuda] runner
+#   coverage       → DISABLED (if: false): lcov/Codecov, not yet triaged
+#   static-analysis→ DISABLED (if: false): clang-tidy, findings not yet triaged
  
 name: CI
  
